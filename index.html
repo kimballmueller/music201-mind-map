@@ -473,6 +473,7 @@ function build(n,depth,color){
 }
 const map=document.getElementById('map');
 map.append(build(root,0));
+map.querySelectorAll(".closed").forEach(e=>e.classList.remove("closed"));
 const branches=()=>map.querySelectorAll('.period,.cat');
 const setAll=closed=>branches().forEach(e=>e.classList.toggle('closed',closed));
 document.getElementById('open').onclick=()=>setAll(false);
