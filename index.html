@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Music 201 Mind Map: Ancient Greece to the Baroque</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#faf8f3;color:#222}
+header{position:sticky;top:0;left:0;z-index:2;background:#faf8f3;border-bottom:1px solid #ddd;padding:10px 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+h1{font-size:17px;margin:0 12px 0 0}
+button,input{font:inherit;padding:5px 10px;border:1px solid #bbb;border-radius:6px;background:#fff;color:#222}
+button{cursor:pointer}
+#map{padding:30px;width:max-content}
+.node{display:flex;align-items:center}
+.label{border:2px solid var(--c,#333);border-radius:10px;padding:5px 10px;background:#fff;max-width:300px;margin:3px 0;flex:none;text-align:left}
+button.label{display:block}
+.root>.label{background:#222;color:#fff;border-color:#222;font-size:18px;max-width:200px}
+.period>.label{background:var(--c);color:#fff;font-weight:700;width:220px}
+.period>.label small{display:block;font-weight:400;opacity:.9}
+.cat>.label{font-weight:600;width:170px}
+.leaf>.label{border-width:1px;max-width:420px}
+.kids{display:flex;flex-direction:column;margin-left:22px;position:relative}
+.kids::before{content:"";position:absolute;left:-22px;top:50%;width:11px;border-top:2px solid var(--c,#999)}
+.kids>.node{position:relative;padding-left:11px}
+.kids>.node::before{content:"";position:absolute;left:-11px;top:50%;width:22px;border-top:2px solid var(--c,#999)}
+.kids>.node::after{content:"";position:absolute;left:-11px;top:0;bottom:0;border-left:2px solid var(--c,#999)}
+.kids>.node:first-child::after{top:50%}
+.kids>.node:last-child::after{bottom:50%}
+.kids>.node:only-child::after{display:none}
+.closed>.kids{display:none}
+.closed>.label::after{content:" +"}
+.hit>.label{background:#ffe870;color:#222}
+@media print{
+ header h1,header button,header input{display:none}
+ header{position:static;border:0}
+ body{background:#fff}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #map{padding:0;width:auto;zoom:1!important}
+ .root{display:block}
+ .root>.label{display:inline-block}
+ .root>.kids{margin:0}
+ .root>.kids::before,.root>.kids>.node::before,.root>.kids>.node::after{display:none}
+ .period{padding:12px 0!important}
+ .cat{break-inside:avoid}
+ .leaf>.label{max-width:300px;font-size:11px}
+}
+</style>
+</head>
+<body>
+<header>
+ <h1>Music 201 Mind Map</h1>
+ <input id="q" type="search" placeholder="Search (e.g. Giotto, chant)">
+ <button id="open">Expand all</button>
+ <button id="shut">Collapse all</button>
+ <button id="out">&minus;</button><button id="in">+</button>
+ <button id="print">Print / PDF</button>
+ <span>* = added from general knowledge, check against the textbook</span>
+</header>
+<main id="map"></main>
+<script type="text/plain" id="data"># 1 · Minoans, Mycenaeans, Early Greece | 2600 – c.700 BCE
+## Countries & language
+- Minoans: Crete; did not speak Greek; Linear A (undeciphered)
+- Mycenaeans: mainland Greece; early Greek; Linear B (earliest written Greek)
+## Society & events
+- Minoan: maritime trade, palace culture, luxury
+- Mycenaean: warlike, fortified centers, conquest; peak 1400–1200 BCE
+- c.1450 BCE Minoans weaken; Mycenaeans rule Crete
+- c.1250 BCE cities burn, Greek Dark Age
+- Agamemnon: king of Mycenae, leads Greeks in Trojan War
+## Art & architecture
+- Frescoes (paint on wet plaster), pottery: both
+- Octopus / marine style: began Minoan, adopted by Mycenaeans
+- Megaron halls
+- Mycenaean: tholos tombs, corbel arch
+- Greek vases 1000–700 BCE: abstract geometric design, meander
+## Literature
+- Homer, Iliad: Achilles' anger; dactylic hexameter
+- Homer, Odyssey: homecoming, identity, endurance
+# 2 · Classical Greece | 480 – 323 BCE
+## Society & events
+- Polis = city-state; agora = civic center
+- Athens: democracy (Solon, Cleisthenes), trade, arts; Sparta: military oligarchy
+- Persian Wars; Delian League (Athens) vs Peloponnesian League (Sparta)
+- Peloponnesian War; Pericles leads the Golden Age
+- 323 BCE Alexander dies: Classical age ends
+## Philosophy & education
+- Materialists (course key): Thales (water), Anaximenes (air), Empedocles (4 elements), Anaxagoras (tiny parts), Pythagoras, Aristotle
+- Dualists (course key): Heraclitus (river/change), Parmenides (distrust senses), Protagoras (man is the measure), Plato
+- Socrates: questioning; unexamined life; wrote nothing
+- Plato: Academy, Forms, The Republic, Apology
+- Aristotle: Lyceum, formal logic, syllogism, golden mean, eudaimonia, habit; Ethics, Politics, Poetics, On the Soul
+- Branches: logic, metaphysics, epistemology, aesthetics, political philosophy
+## Music
+- Mostly improvised, monophonic, virtuosic; not carefully notated
+- Teleion melos: words + melody + rhythm (dance) as one
+- Ethos: music shapes character (Plato, Aristotle)
+- Lyre/kithara: Apollo, order, peace, poetry
+- Aulos (double reed pipes): Dionysus, frenzy, dithyramb
+- Theory: nature/use of music vs construction (tetrachords, modes, intervals, rhythm)
+- Pythagoras: ratios, music of the spheres
+- Textures: monophony, homophony, polyphony, heterophony
+## Art, sculpture & architecture
+- Kore statues; Archaic smile
+- Kritios Boy (c.480): Archaic to Classical
+- Contrapposto: natural weight shift
+- Polykleitos, Doryphoros: ideal proportion
+- Myron, Discobolos: two intersecting arcs
+- Exekias: black-figure Achilles and Ajax; lekythos = oil flask
+- Doric thick/simple; Ionic slender/volutes; Corinthian acanthus
+- Entablature = architrave, frieze, cornice; metope; pediment
+## Literature
+- Tragedy grew from Dionysus worship; catharsis; satyr play = comic relief
+- Aeschylus adds second actor; Sophocles, Oedipus Rex (dramatic irony); Euripides
+- Aristophanes: comedy
+- Herodotus, Histories: father of history
+- Themes: hubris, fate, suffering; Sappho: lyric poetry
+# 3 · Hellenistic Age & Rome | 323 BCE – 284 CE
+## Events
+- 753 BCE Rome founded; 509 Republic
+- Punic Wars vs Carthage (Hannibal 218); Rome wins all three
+- 146 BCE Rome conquers Greece and absorbs its culture
+- Julius Caesar assassinated 44 BCE; 27 BCE Augustus, Empire begins
+- Pax Romana; 64 CE Great Fire (Nero); 79 Vesuvius; 80 Colosseum; 122 Hadrian's Wall
+## Philosophy & values
+- Goal: ataraxia (freedom from disturbance)
+- Epicureans: material world, moderation; Stoics: virtue, order; Skeptics: suspend judgment
+- Pietas: duty to gods, state, family
+- Patricians (elite) vs plebeians
+## Music
+- Borrowed from Greeks
+- Military, funerals, religion, games, competitions, gatherings
+## Art & architecture
+- Hellenistic art: movement, emotion, drama; Laocoön Group
+- Veristic portraits: age, experience (Republic)
+- Idealistic portraits: Augustus of Primaporta (from Doryphoros)
+- Ara Pacis: altar of peace
+- Arch + concrete make vaults and domes
+- Pantheon (oculus), Colosseum, Forum; axial, monumental planning
+## Literature (Latin)
+- Virgil, Aeneid: duty, Rome's destiny, honors Augustus
+- Ovid, Metamorphoses; Horace, Odes and Ars Poetica
+- Catullus: love poems; Caesar: Commentaries; Cicero: speeches, letters
+# 4 · Judaism & Christianity | 930 BCE – 476 CE
+## Jewish history
+- Kings: Saul, David, Solomon; 930 Ten Tribes split (Jeroboam)
+- 721 Assyria scatters Ten Tribes
+- 586 Babylon destroys Jerusalem; Diaspora
+- c.530 Cyrus permits return; Second Temple
+- 70 CE Rome destroys the Second Temple
+## Christian history
+- Diocletian (284): tetrarchy, Great Persecution 303
+- Constantine (312): Edict of Milan 313, Nicaea 325, Constantinople, Holy Sepulchre, St. Peter's
+- 380/381 official religion; Trinity (Constantinople)
+- 395 East/West split; 410 Visigoths sack Rome; 476 West falls
+- Fall: civil war, economy, overstretched army, Germanic invasions
+## Music & worship
+- Temple: Levite choir, psalms, alleluias, cantillation
+- Responsorial: leader and group; antiphonal: two choirs
+- Liturgy = prescribed worship; monophony
+- Early church rejected instruments, pagan music, music for pleasure
+## Philosophy & writers
+- Jerome: Latin Vulgate
+- Augustine: Confessions (autobiography, sin/faith/praise); City of God (history directed by God)
+- Boethius: Consolation of Philosophy; carried Greek learning to medieval Europe
+- Boethius' 3 musics: mundana (cosmos), humana (body/soul), instrumentalis (sound)
+## Art & architecture
+- Dura-Europos house church
+- Basilica; apse = communion with God
+# 5 · Byzantium & Islam | 330 – 1453
+## Byzantium
+- Eastern Roman Empire, Greek-speaking; Constantinople (330)
+- Ravenna: western capital (Honorius); mosaics
+- Justinian: law code, Hagia Sophia after Nika Riot
+- 1453 Constantinople falls
+## Byzantine art & architecture
+- Flat, elongated, frontal figures; hierarchical scale
+- Icons as windows to the sacred; Iconoclasm; St. Catherine's preserves icons
+- Christ Pantocrator; ivory jeweled book covers
+- Central plan vs basilica plan; dome on pendentives; octagonal baptisteries
+## Islam
+- Islam = submission; Qur'an = recitation; Muhammad (570–632)
+- Hijra 622 Mecca to Medina (first theocracy)
+- Mecca: Ka'bah; qibla wall faces Mecca
+- Five Pillars; jihad = striving; caliphate
+- Umayyads: coinage, Arabic, Dome of the Rock, Damascus, Córdoba
+- Abbasids (750–1258): Golden Age, House of Wisdom in Baghdad
+## Islamic art
+- Calligraphy, geometry, arabesque; no images of Allah; mud brick
+## Scholars (transmitted Greek learning)
+- Avicenna: medicine, music therapy; Al-Farabi: Grand Book of Music
+- Averroës: Aristotle commentary; Maimonides: Jewish philosopher
+- Al-Khwarizmi: algebra; Al-Uqlidisi: decimals
+# 6 · Early Medieval West | 400 – 1000
+## Events & countries
+- Huns push Germanic tribes west
+- Clovis: Franks, Gaul (France), becomes Catholic
+- Charles Martel wins at Tours 732; Pepin the Short
+- Charlemagne crowned 800; 843 Treaty of Verdun
+- Church fills the gap left by Rome
+## Education
+- Carolingian Renaissance: literacy for worship, Carolingian minuscule
+- Trivium: grammar, rhetoric, logic
+- Quadrivium: arithmetic, geometry, music, astronomy
+## Music
+- Gregorian chant: monophonic, unaccompanied, Latin speech rhythm
+- Syllabic (1 note), neumatic (2–5), melismatic (many)
+- Conjunct = steps; disjunct = leaps
+- Divine Offices: Matins, Lauds, Prime ... Vespers, Compline
+- Guido d'Arezzo: Guidonian hand
+## Art & literature
+- Utrecht Psalter
+- Beowulf: Old English epic; alliteration, kennings; pagan hero, Christian poet
+# 7 · High Middle Ages | 1000 – 1300
+## Events
+- 1054 East/West church schism
+- Crusades: Urban II 1095; Jerusalem 1099
+- Better farming and climate; towns grow
+## Philosophy & education
+- Universities (Paris); scholastic dialectic
+- Abelard: Sic et Non, Héloïse
+- Aquinas: Summa Theologiae (Aristotle + faith)
+- Benedictine rule; St. Francis: poverty, mendicants; Bernard vs lavish art
+## Romanesque (Church Militant)
+- Thick walls, round arches, barrel vaults, small windows, horizontal
+- Westwork, nave, ambulatory, portal, tympanum, jamb, trumeau, arcade, pier
+## Gothic (Church Triumphant)
+- Abbot Suger, St. Denis (1140s); light = God
+- Pointed arches, ribbed vaults, flying buttresses, stained and rose glass
+- Geometry mirrors God's cosmic order
+- Evangelists: Matthew man, Mark lion, Luke ox, John eagle
+## Music
+- Hildegard: new chant, wide range and leaps; Scivias (26 visions)
+- Trope: added words/music; led to liturgical drama
+- Organum: often improvised, note-against-note, Musica Enchiriadis
+- Discant: composed, many notes over a long chant note, Notre Dame
+- Léonin, Magnus Liber Organi; Pérotin: 3–4 voices, rhythmic modes
+- Troubadours (south France), trouvères (north), Minnesingers (German); jongleurs travel
+## Literature & drama
+- Song of Roland: chanson de geste
+- Carmina Burana: Goliard student poems
+- Chant > trope > liturgical drama > morality play > Shakespeare
+- Everyman (Good Deeds saves); miracle and mystery plays
+# 8 · The 1300s (Trecento) | 1300 – 1400
+## Events
+- Change and diversity (1200s: stability and unity)
+- Avignon Papacy 1309–1377; Great Schism 1378–1417; Council of Constance
+- Hundred Years' War 1337–1453
+- Black Death 1347–1350: labor shortage, higher wages
+## Literature (vernacular)
+- Dante, Divine Comedy: light = God; contrapasso
+- Petrarch, Canzoniere: humanism, sonnets to Laura (octave + sestet)
+- Boccaccio, Decameron: 10 people, 100 stories, plague
+- Chaucer, Canterbury Tales: pilgrimage, church corruption, clothing as character
+## Music
+- Ars nova: new rhythm notation, secular polyphony
+- Formes fixes: ballade, rondeau, virelai
+- Musica ficta: unwritten accidentals sweeten cadences, keep modes in theory
+- Machaut: poet-composer; Messe de Nostre Dame (4 voices, first complete Mass by one composer)
+- Landini: blind Italian organist, sweet melodies
+## Art
+- Nicola and Giovanni Pisano: classical models, emotion
+- Cimabue taught Giotto; Duccio taught Simone Martini
+- Giotto: volume and space; Arena Chapel frescoes
+- Simone Martini, Annunciation; International Style
+- Mary drawn largest: intercessor
+
+# 9 · Early Renaissance | 1400 – 1490
+## Events that paved the way
+- Crusades: East–West exchange
+- Black Death: distrust of clergy
+- Great Schism: papacy loses trust
+- Hundred Years' War: nationalism rises
+- 1453 Constantinople falls: scholars bring Greek manuscripts to Italy
+- c.1439 printing press: literacy, ideas spread
+- Vernacular Bible reading
+## Countries & languages
+- Italy leads (Florence, Venice); trade moves ideas
+- Latin and Greek scholarship; vernacular rising
+- Medici rule Florence *
+## Philosophy & education
+- Humanism: develop human abilities and virtues, improve society
+- Studia humanitatis: education for a cultivated person
+- Petrarch: father of humanism
+- Pico, Oration on the Dignity of Man: humans fashion themselves
+- Ficino: Neoplatonism *
+## Music
+- Smoother 3rds and 6ths, equal voices, imitation *
+- Cyclic mass, motet, chanson *
+- Du Fay, Ockeghem, Dunstable *
+## Art, sculpture & architecture
+- Masaccio: linear perspective; Botticelli, Birth of Venus *
+- Brunelleschi: Florence dome; Alberti: classical principles *
+- Ghiberti: Gates of Paradise *
+- Donatello: David, freestanding nude *
+# 10 · High Renaissance | 1490 – 1520
+## Style & events
+- Calm, balance, order, classical ideals
+- Rome becomes the center (Julius II, Leo X) *
+- New St. Peter's begun 1506 *
+## Philosophy & literature
+- Erasmus and Thomas More: humanist friends
+- Erasmus, In Praise of Folly; More, Utopia *
+- Machiavelli, The Prince; Castiglione, The Courtier *
+## Music
+- Josquin des Prez: imitative polyphony, text expression *
+- Frottola; Petrucci prints polyphony (1501) *
+## Art, sculpture & architecture
+- Leonardo: Mona Lisa, Last Supper, sfumato *
+- Raphael: School of Athens *
+- Michelangelo: Creation of Adam, David, Pietà
+- St. Peter's: symmetrical; Michelangelo's dome
+- Bramante: Tempietto *
+# 11 · Late Renaissance | 1520 – 1600
+## Religion & events
+- Reformation: Luther; printing spreads it
+- Council of Trent: Catholic Counter-Reformation
+- Henry VIII breaks with Rome *
+## Philosophy
+- Montaigne: skepticism, limits of knowledge
+- Pico's human potential vs Montaigne's doubt
+## Music
+- Palestrina: clear, smooth sacred polyphony
+- Lutheran chorale *
+- Italian madrigal: secular, unaccompanied, one voice per part; Arcadelt
+- English madrigal: light texts, word painting
+- Farmer, Fair Phyllis; Weelkes, As Vesta Was
+- Giovanni Gabrieli: St. Mark's Venice, split choirs, brass; bridge to Baroque
+- Shakespeare's plays use ballads and art songs
+## Art & architecture
+- Counter-Reformation: clarity, persuasion
+- Mannerism: elongated, unstable *
+- Michelangelo Last Judgment; Titian, Tintoretto *
+- Palladio; Il Gesù *
+## Literature & theater
+- Shakespeare: Renaissance to Baroque; histories, tragedies, comedies
+- Globe Theatre; groundlings
+- Hamlet, humanist: learning, reason, "What a piece of work is man"
+- Hamlet, anti-humanist: "quintessence of dust", doubt, passion over reason
+- Christopher Marlowe
+# 12 · Italy & Spain, early Baroque | 1600s (Baroque c.1600–1750)
+## Style & context
+- Emotion, virtuosity, complexity, splendor, religious fervor
+- "Baroque" = misshapen, a later label
+- Local styles; middle-class patrons; science advances
+## Music
+- Basso continuo and figured bass
+- Opera, recitative (speechlike) vs aria (song)
+- Monteverdi: prima pratica (old polyphony) vs seconda pratica (words and mood lead)
+- Frescobaldi: St. Peter's organist, toccatas
+- Corelli: trio sonata (4 players), concerto grosso (soloists vs ensemble), slow-fast-slow-fast
+- Purcell (England), Dido and Aeneas
+- FINAL CUE: Dido's Lament uses ground bass (bass repeats, melody changes)
+## Art
+- Chiaroscuro, tenebrism, diagonals, movement
+- Annibale Carracci: Farnese ceiling, Flight into Egypt
+- Caravaggio: Calling of St. Matthew, Martyrdom of St. Matthew, Judith
+- Artemisia Gentileschi: Judith Slaying Holofernes
+- Velázquez (Spain): Las Meninas
+- Also: Rembrandt, Rubens
+## Sculpture & architecture
+- Bernini: David, Ecstasy of St. Teresa, Baldacchino
+- Borromini: San Carlo, curving facade
+- St. Peter's completed
+## Literature
+- Cervantes, Don Quixote (Spain): worth vs social rank, satire, books and reading
+- Lazarillo de Tormes: picaresque
+- King James Bible (1611)
+</script>
+<script>
+const colors=['#2f6f8f','#8a5a00','#9b2d30','#6b4c9a','#1f7a5c','#7a5230','#3d5a98','#555b2e','#a0426b','#b5541c','#4a4a7a','#7d2e58'];
+const root={t:'Western Humanities<br>2600 BCE to c.1720',k:[]};
+let p,c;
+for(const line of document.getElementById('data').textContent.split('\n')){
+  if(line.startsWith('# ')){const [t,d]=line.slice(2).split(' | ');p={t,d,k:[]};root.k.push(p)}
+  else if(line.startsWith('## ')){c={t:line.slice(3),k:[]};p.k.push(c)}
+  else if(line.startsWith('- '))c.k.push({t:line.slice(2)})
+}
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function build(n,depth,color){
+  const el=document.createElement('div');
+  el.className='node '+(['root','period','cat','leaf'][depth]);
+  if(color)el.style.setProperty('--c',color);
+  const label=document.createElement(n.k?'button':'div');
+  label.className='label';
+  label.innerHTML=(depth?esc(n.t):n.t)+(n.d?'<small>'+esc(n.d)+'</small>':'');
+  el.append(label);
+  if(n.k){
+    const kids=document.createElement('div');kids.className='kids';
+    n.k.forEach((k,i)=>kids.append(build(k,depth+1,depth?color:colors[i%colors.length])));
+    el.append(kids);
+    if(depth)el.classList.add('closed');
+    label.onclick=()=>el.classList.toggle('closed');
+  }
+  return el;
+}
+const map=document.getElementById('map');
+map.append(build(root,0));
+const branches=()=>map.querySelectorAll('.period,.cat');
+const setAll=closed=>branches().forEach(e=>e.classList.toggle('closed',closed));
+document.getElementById('open').onclick=()=>setAll(false);
+document.getElementById('shut').onclick=()=>setAll(true);
+let z=1;
+const zoom=f=>{z=Math.min(2,Math.max(.3,z*f));map.style.zoom=z};
+document.getElementById('in').onclick=()=>zoom(1.2);
+document.getElementById('out').onclick=()=>zoom(1/1.2);
+document.getElementById('print').onclick=()=>print();
+addEventListener('beforeprint',()=>setAll(false));
+document.getElementById('q').oninput=e=>{
+  const q=e.target.value.trim().toLowerCase();
+  map.querySelectorAll('.hit').forEach(n=>n.classList.remove('hit'));
+  setAll(true);
+  if(q.length<2)return;
+  let first;
+  map.querySelectorAll('.node:not(.root)').forEach(n=>{
+    if(!n.firstChild.textContent.toLowerCase().includes(q))return;
+    n.classList.add('hit');first=first||n;
+    for(let a=n.parentElement;a!==map;a=a.parentElement)a.classList.remove('closed');
+  });
+  if(first)first.firstChild.scrollIntoView({block:'center',inline:'center'});
+};
+</script>
+</body>
+</html>
